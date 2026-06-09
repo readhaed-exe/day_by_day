@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>День за днем</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Навигация">
+        <a class="brand" href="#today" aria-label="День за днем">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>
+            <strong>День за днем</strong>
+            <small>local-first</small>
+          </span>
+        </a>
+        <nav class="nav-list">
+          <button class="nav-item is-active" data-route="today" type="button">
+            <span data-icon="sun"></span>
+            <span>Сегодня</span>
+          </button>
+          <button class="nav-item" data-route="habits" type="button">
+            <span data-icon="repeat"></span>
+            <span>Привычки</span>
+          </button>
+          <button class="nav-item" data-route="stats" type="button">
+            <span data-icon="chart"></span>
+            <span>Статистика</span>
+          </button>
+          <button class="nav-item" data-route="data" type="button">
+            <span data-icon="database"></span>
+            <span>Данные</span>
+          </button>
+        </nav>
+        <div class="sidebar-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Все хранится локально</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="dateEyebrow"></p>
+            <h1 id="pageTitle">Сегодня</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="prevDayButton" type="button" aria-label="Предыдущий день" title="Предыдущий день">
+              <span data-icon="chevron-left"></span>
+            </button>
+            <button class="text-button" id="todayButton" type="button">Сегодня</button>
+            <button class="icon-button" id="nextDayButton" type="button" aria-label="Следующий день" title="Следующий день">
+              <span data-icon="chevron-right"></span>
+            </button>
+          </div>
+        </header>
+
+        <nav class="mobile-nav" aria-label="Навигация снизу">
+          <button class="mobile-nav-item is-active" data-route="today" type="button" aria-label="Сегодня">
+            <span data-icon="sun"></span>
+          </button>
+          <button class="mobile-nav-item" data-route="habits" type="button" aria-label="Привычки">
+            <span data-icon="repeat"></span>
+          </button>
+          <button class="mobile-nav-item" data-route="stats" type="button" aria-label="Статистика">
+            <span data-icon="chart"></span>
+          </button>
+          <button class="mobile-nav-item" data-route="data" type="button" aria-label="Данные">
+            <span data-icon="database"></span>
+          </button>
+        </nav>
+
+        <section class="page is-active" id="page-today" data-page="today" aria-labelledby="pageTitle">
+          <div class="summary-grid" id="summaryGrid"></div>
+
+          <section class="content-band">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">Ритм дня</p>
+                <h2>Привычки</h2>
+              </div>
+              <button class="text-button accent" data-route-jump="habits" type="button">
+                <span data-icon="plus"></span>
+                Добавить
+              </button>
+            </div>
+            <div class="habit-grid" id="todayHabits"></div>
+          </section>
+
+          <section class="content-band todo-band">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">Дела</p>
+                <h2>Список на день</h2>
+              </div>
+              <button class="icon-button" id="clearDoneButton" type="button" aria-label="Скрыть выполненные" title="Скрыть выполненные">
+                <span data-icon="archive"></span>
+              </button>
+            </div>
+
+            <form class="task-form" id="taskForm" autocomplete="off">
+              <input id="taskInput" name="task" type="text" maxlength="140" placeholder="Новое дело" aria-label="Новое дело" />
+              <select id="taskPriority" name="priority" aria-label="Приоритет">
+                <option value="normal">Обычное</option>
+                <option value="high">Важное</option>
+                <option value="low">Легкое</option>
+              </select>
+              <button class="primary-button" type="submit">
+                <span data-icon="plus"></span>
+                Добавить
+              </button>
+            </form>
+
+            <div class="task-lanes">
+              <div class="task-list" id="activeTasks"></div>
+              <details class="completed-panel" id="completedPanel">
+                <summary>
+                  <span>Выполнено</span>
+                  <span id="completedCount">0</span>
+                </summary>
+                <div class="task-list completed" id="completedTasks"></div>
+              </details>
+            </div>
+          </section>
+        </section>
+
+        <section class="page" id="page-habits" data-page="habits" aria-labelledby="habitsTitle">
+          <div class="section-heading page-heading">
+            <div>
+              <p class="section-kicker">Настройка</p>
+              <h2 id="habitsTitle">Привычки</h2>
+            </div>
+          </div>
+
+          <form class="habit-form" id="habitForm" autocomplete="off">
+            <input id="habitName" type="text" maxlength="48" placeholder="Название" aria-label="Название привычки" required />
+            <select id="habitType" aria-label="Тип привычки">
+              <option value="check">Да / нет</option>
+              <option value="number">Количество</option>
+              <option value="limit">Лимит</option>
+            </select>
+            <input id="habitTarget" type="number" min="0" step="0.5" value="1" aria-label="Цель" />
+            <input id="habitUnit" type="text" maxlength="18" placeholder="Ед." aria-label="Единица измерения" />
+            <button class="primary-button" type="submit">
+              <span data-icon="plus"></span>
+              Создать
+            </button>
+          </form>
+
+          <div class="manager-list" id="habitManager"></div>
+        </section>
+
+        <section class="page" id="page-stats" data-page="stats" aria-labelledby="statsTitle">
+          <div class="section-heading page-heading">
+            <div>
+              <p class="section-kicker">Пульс</p>
+              <h2 id="statsTitle">Статистика</h2>
+            </div>
+          </div>
+          <div class="stats-layout">
+            <div class="stats-panel" id="weeklyPanel"></div>
+            <div class="stats-panel" id="streakPanel"></div>
+          </div>
+          <section class="content-band">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">35 дней</p>
+                <h2>Карта привычек</h2>
+              </div>
+            </div>
+            <div class="heatmap" id="heatmap"></div>
+          </section>
+        </section>
+
+        <section class="page" id="page-data" data-page="data" aria-labelledby="dataTitle">
+          <div class="section-heading page-heading">
+            <div>
+              <p class="section-kicker">Резерв</p>
+              <h2 id="dataTitle">Данные</h2>
+            </div>
+          </div>
+          <div class="data-actions">
+            <button class="primary-button" id="exportButton" type="button">
+              <span data-icon="download"></span>
+              Экспорт JSON
+            </button>
+            <label class="file-button">
+              <span data-icon="upload"></span>
+              Импорт JSON
+              <input id="importInput" type="file" accept="application/json,.json" />
+            </label>
+            <button class="text-button danger" id="resetButton" type="button">
+              <span data-icon="trash"></span>
+              Сбросить
+            </button>
+          </div>
+          <div class="data-panel">
+            <div>
+              <p class="section-kicker">Состояние</p>
+              <h2 id="dataSnapshotTitle">Локальная база</h2>
+            </div>
+            <dl class="data-snapshot" id="dataSnapshot"></dl>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
